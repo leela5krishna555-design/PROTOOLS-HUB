@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartCalc Hub Pro – 8-in-1 Free Online Finance, Land, SIP, Age & GST Calculators</title>
+  <meta name="description" content="Free, fast all-in-one online calculators for Loan EMI, Land Area Conversion (Acres, Cents, Guntas, Sq Yards), Village Interest (Vaddi), SIP Investment, Discount, BMI, Exact Age, and GST." />
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --text: #1e293b; --muted: #64748b;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --border: #cbd5e1;
+      --result-bg: #eff6ff; --ad-bg: #e2e8f0;
+    }
+    body.dark {
+      --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+      --primary: #3b82f6; --primary-dark: #2563eb; --border: #334155;
+      --result-bg: #172554; --ad-bg: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.25s; }
+    header { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #fff; padding: 1.8rem 1rem; text-align: center; position: relative; }
+    header h1 { font-size: 1.9rem; margin-bottom: 0.3rem; }
+    header p { font-size: 0.98rem; opacity: 0.92; }
+    .theme-btn { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.4rem 0.8rem; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .container { max-width: 980px; margin: 1.5rem auto; padding: 0 1rem; }
+    .ad-slot { background: var(--ad-bg); border: 1px dashed #94a3b8; color: var(--muted); text-align: center; padding: 1rem; margin: 1.2rem 0; border-radius: 8px; font-size: 0.88rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; justify-content: center; }
+    .tab-btn { background: var(--card); border: 1px solid var(--border); padding: 0.65rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--text); transition: 0.2s; font-size: 0.9rem; }
+    .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .calc-card { display: none; background: var(--card); padding: 1.8rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+    .calc-card.active { display: block; }
+    .calc-card h2 { margin-bottom: 1rem; font-size: 1.35rem; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.95rem; }
+    input, select { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: var(--bg); color: var(--text); }
+    .btn-row { display: flex; gap: 0.6rem; margin-top: 0.5rem; flex-wrap: wrap; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 0.85rem 1.4rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; flex: 1; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-reset { background: #64748b; flex: 0.35; }
+    .result-box { margin-top: 1.2rem; padding: 1rem; background: var(--result-bg); border-left: 4px solid var(--primary); border-radius: 6px; font-weight: 600; font-size: 1.02rem; }
+    .share-bar { display: flex; gap: 0.5rem; margin-top: 0.8rem; }
+    .mini-btn { padding: 0.45rem 0.9rem; border: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: #fff; }
+    .copy-btn { background: #0f172a; }
+    .wa-btn { background: #16a34a; }
+    .info-section { background: var(--card); padding: 1.8rem; border-radius: 12px; margin-top: 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .info-section h3 { margin-bottom: 0.5rem; margin-top: 1.2rem; font-size: 1.15rem; }
+    .info-section h3:first-child { margin-top: 0; }
+    .info-section p { color: var(--muted); font-size: 0.94rem; margin-bottom: 0.8rem; }
+    .footer-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .footer-links a { color: var(--primary); text-decoration: none; font-weight: 600; cursor: pointer; }
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.9rem; margin-top: 2rem; border-top: 1px solid var(--border); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-box { background: var(--card); max-width: 600px; width: 100%; padding: 1.8rem; border-radius: 12px; max-height: 80vh; overflow-y: auto; }
+    .modal-close { float: right; font-size: 1.4rem; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  <h1>SmartCalc Hub Pro</h1>
+  <p>8-in-1 Free Online Calculators for Finance, Land, Village Interest, SIP, Shopping & Health</p>
+</header>
+
+<div class="container">
+  <div class="ad-slot">Ad Space (728x90 / Responsive Google AdSense Top Banner)</div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openCalc('emi', this)">Loan & EMI</button>
+    <button class="tab-btn" onclick="openCalc('land', this)">Land Converter</button>
+    <button class="tab-btn" onclick="openCalc('vaddi', this)">Village Interest</button>
+    <button class="tab-btn" onclick="openCalc('sip', this)">SIP Investment</button>
+    <button class="tab-btn" onclick="openCalc('discount', this)">Discount & Offer</button>
+    <button class="tab-btn" onclick="openCalc('age', this)">Exact Age</button>
+    <button class="tab-btn" onclick="openCalc('gst', this)">GST Calculator</button>
+    <button class="tab-btn" onclick="openCalc('bmi', this)">BMI Health</button>
+  </div>
+
+  <!-- 1. EMI Calculator -->
+  <div id="emi" class="calc-card active">
+    <h2>Home & Personal Loan EMI Calculator</h2>
+    <div class="form-group"><label>Loan Amount (₹)</label><input type="number" id="loanAmt" placeholder="e.g., 500000" /></div>
+    <div class="form-group"><label>Annual Interest Rate (%)</label><input type="number" id="interestRate" step="0.1" placeholder="e.g., 8.5" /></div>
+    <div class="form-group"><label>Loan Tenure (Years)</label><input type="number" id="loanYears" placeholder="e.g., 5" /></div>
+    <div class="btn-row">
+      <button class="btn" onclick="calcEMI()">Calculate EMI</button>
+      <button class="btn btn-reset" onclick="resetBox('emiResult', ['loanAmt','interestRate','loanYears'])">Reset</button>
+    </div>
+    <div class="result-box" id="emiResult">Enter loan details above to calculate your monthly EMI.</div>
+    <div class="share-bar">
+      <button class="mini-btn copy-btn" onclick="copyText('emiResult')">📋 Copy Result</button>
+      <button class="mini-btn wa-btn" onclick="shareWA('emiResult')">📲 Share on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- 2. Land Area Converter -->
+  <div id="land" class="calc-card">
+    <h2>Land Area Converter (AP & TS – Acres, Cents, Guntas & Sq. Yards)</h2>
+    <div class="form-group"><label>Enter Land Area in Acres</label><input type="number" id="acresInput" step="0.01" placeholder="e.g., 1.5" /></div>
+    <div class="btn-row">
+      <button class="btn" onclick="calcLand()">Convert Land Area</button>
+      <button class="btn btn-reset" onclick="resetBox('landResult', ['acresInput'])">Reset</button>
+    </div>
+    <div class="result-box" id="landResult">Enter acres above to convert into Cents, Guntas, and Square Yards.</div>
+    <div class="share-bar">
+      <button class="mini-btn copy-btn" onclick="copyText('landResult')">📋 Copy Result</button>
+      <button class="mini-btn wa-btn" onclick="shareWA('landResult')">📲 Share on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- 3. Village Interest Calculator -->
+  <div id="vaddi" class="calc-card">
+    <h2>Village Interest Calculator (₹1 / ₹2 Rupee Vaddi per ₹100)</h2>
+    <div class="form-group"><label>Principal Amount (₹)</label><input type="number" id="vaddiAmt" placeholder="e.g., 100000" /></div>
+    <div class="form-group"><label>Interest Rate (Rupees per ₹100 per Month)</label><input type="number" id="vaddiRate" step="0.1" placeholder="e.g., 2" /></div>
+    <div class="form-group"><label>Duration (Total Months)</label><input type="number" id="vaddiMonths" placeholder="e.g., 12" /></div>
+    <div class="btn-row">
+      <button class="btn" onclick="calcVaddi()">Calculate Interest</button>
+      <button class="btn btn-reset" onclick="resetBox('vaddiResult', ['vaddiAmt','vaddiRate','vaddiMonths'])">Reset</button>
+    </div>
+    <div class="result-box" id="vaddiResult">Enter principal amount, rupee interest rate, and months above.</div>
+    <div class="share-bar">
+      <button class="mini-btn copy-btn" onclick="copyText('vaddiResult')">📋 Copy Result</button>
+      <button class="mini-btn wa-btn" onclick="shareWA('vaddiResult')">📲 Share on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- 4. SIP Investment Calculator -->
+  <div id="sip" class="calc-card">
+    <h2>Mutual Fund SIP Returns Calculator</h2>
+    <div class="form-group"><label>Monthly SIP Amount (₹)</label><input type="number" id="sipAmt" placeholder="e.g., 5000" /></div>
+    <div class="form-group"><label>Expected Annual Return (%)</label><input type="number" id="sipRate" step="0.1" placeholder="e.g., 12" /></div>
+    <div class="form-group"><label>Investment Period (Years)</label><input type="number" id="sipYears" placeholder="e.g., 10" /></div>
+    <div class="btn-row">
+      <button class="btn" onclick="calcSIP()">Calculate SIP Wealth</button>
+      <button class="btn btn-reset" onclick="resetBox('sipResult', ['sipAmt','sipRate','sipYears'])">Reset</button>
+    </div>
+    <div class="result-box" id="sipResult">Enter monthly SIP details to see your estimated maturity value.</div>
+    <div class="share-bar">
