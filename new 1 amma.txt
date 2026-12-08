@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ProTools 10-in-1 Hub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#f1f5f9;color:#0f172a;padding-bottom:2rem}
+body.dark{background:#0f172a;color:#f8fafc}
+header{background:#0284c7;color:#fff;text-align:center;padding:1.5rem 1rem;position:relative}
+.tbtn{position:absolute;top:10px;right:10px;background:#0369a1;color:#fff;border:1px solid #fff;padding:5px 12px;border-radius:15px;cursor:pointer}
+.wrap{max-width:850px;margin:1rem auto;padding:0 1rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:1rem}
+.tab{background:#fff;border:1px solid #cbd5e1;padding:10px;border-radius:8px;cursor:pointer;font-weight:bold}
+body.dark .tab,body.dark .card{background:#1e293b;color:#fff;border-color:#334155}
+.tab.act{background:#0284c7;color:#fff;border-color:#0284c7}
+.card{display:none;background:#fff;padding:1.5rem;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+.card.act{display:block}
+label{display:block;font-weight:bold;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem}
+.btn{background:#0284c7;color:#fff;border:none;padding:12px;border-radius:8px;font-size:1rem;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}
+.res{margin-top:12px;padding:12px;background:#e0f2fe;color:#0f172a;border-left:4px solid #0284c7;border-radius:6px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <button class="tbtn" onclick="document.body.classList.toggle('dark')">Dark Mode</button>
+  <img src="image_84cc20b5.jpg" style="width:65px;height:65px;border-radius:14px;border:2px solid #fff;margin-bottom:6px">
+  <h1>ProTools 10-in-1 Hub</h1>
+  <p>Fast Online Calculators & Utilities</p>
+</header>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab act" onclick="show('c1',this)">1. Loan EMI</button>
+    <button class="tab" onclick="show('c2',this)">2. Land Area</button>
+    <button class="tab" onclick="show('c3',this)">3. Village Vaddi</button>
+    <button class="tab" onclick="show('c4',this)">4. SIP Returns</button>
+    <button class="tab" onclick="show('c5',this)">5. Percentage</button>
+    <button class="tab" onclick="show('c6',this)">6. Word Count</button>
+    <button class="tab" onclick="show('c7',this)">7. Password</button>
+    <button class="tab" onclick="show('c8',this)">8. Exact Age</button>
+    <button class="tab" onclick="show('c9',this)">9. GST Tax</button>
+    <button class="tab" onclick="show('c10',this)">10. BMI Check</button>
+  </div>
+  <div id="c1" class="card act"><h2>Loan EMI Calculator</h2><label>Loan Amount (₹)</label><input type="number" id="p1" placeholder="500000"><label>Interest Rate (%)</label><input type="number" id="r1" step="0.1" placeholder="8.5"><label>Years</label><input type="number" id="y1" placeholder="5"><button class="btn" onclick="f1()">Calculate EMI</button><div class="res" id="out1">Enter details above.</div></div>
+  <div id="c2" class="card"><h2>AP & TS Land Converter</h2><label>Acres</label><input type="number" id="a2" step="0.01" placeholder="1.5"><button class="btn" onclick="f2()">Convert Land</button><div class="res" id="out2">Enter acres above.</div></div>
+  <div id="c3" class="card"><h2>Village Interest (Vaddi)</h2><label>Amount (₹)</label><input type="number" id="p3" placeholder="100000"><label>Rupees per ₹100/month</label><input type="number" id="r3" step="0.1" placeholder="2"><label>Months</label><input type="number" id="m3" placeholder="12"><button class="btn" onclick="f3()">Calculate Interest</button><div class="res" id="out3">Enter details above.</div></div>
+  <div id="c4" class="card"><h2>SIP Calculator</h2><label>Monthly SIP (₹)</label><input type="number" id="p4" placeholder="5000"><label>Return (%)</label><input type="number" id="r4" step="0.1" placeholder="12"><label>Years</label><input type="number" id="y4" placeholder="10"><button class="btn" onclick="f4()">Calculate SIP</button><div class="res" id="out4">Enter details above.</div></div>
+  <div id="c5" class="card"><h2>Percentage Calculator</h2><label>Marks Obtained</label><input type="number" id="p5" placeholder="450"><label>Total Marks</label><input type="number" id="t5" placeholder="600"><button class="btn" onclick="f5()">Calculate %</button><div class="res" id="out5">Enter values above.</div></div>
+  <div id="c6" class="card"><h2>Word Counter</h2><label>Type or Paste Text</label><textarea id="w6" rows="4" oninput="f6()" placeholder="Type here..."></textarea><div class="res" id="out6">Words: 0 | Characters: 0</div></div>
+  <div id="c7" class="card"><h2>Password Generator</h2><label>Length</label><input type="number" id="l7" value="12"><button class="btn" onclick="f7()">Generate Password</button><div class="res" id="out7">Click Generate above.</div></div>
+  <div id="c8" class="card"><h2>Exact Age Calculator</h2><label>Date of Birth</label><input type="date" id="d8"><button class="btn" onclick="f8()">Calculate Age</button><div class="res" id="out8">Select birth date above.</div></div>
+  <div id="c9" class="card"><h2>GST Calculator</h2><label>Amount (₹)</label><input type="number" id="a9" placeholder="1000"><label>GST %</label><select id="r9"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select><button class="btn" onclick="f9()">Calculate GST</button><div class="res" id="out9">Enter amount above.</div></div>
+  <div id="c10" class="card"><h2>BMI Calculator</h2><label>Weight (kg)</label><input type="number" id="w10" placeholder="68"><label>Height (cm)</label><input type="number" id="h10" placeholder="170"><button class="btn" onclick="f10()">Check BMI</button><div class="res" id="out10">Enter details above.</div></div>
+</div>
+<script>
+function show(id,b){document.querySelectorAll('.card').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act');}
+function f1(){let P=+p1.value,r=+r1.value/1200,n=+y1.value*12;if(!P||!r||!n)return;let e=(P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);out1.innerHTML='Monthly EMI: ₹'+e.toFixed(2)+'<br>Total Payable: ₹'+(e*n).toFixed(2);}
+function f2(){let a=+a2.value;if(isNaN(a))return;out2.innerHTML='Cents: '+(a*100).toFixed(2)+'<br>Guntas: '+(a*40).toFixed(2)+'<br>Sq Yards: '+(a*4840).toFixed(2);}
+function f3(){let P=+p3.value,r=+r3.value,m=+m3.value;if(!P||!r||!m)return;let i=(P/100)*r*m;out3.innerHTML='Total Interest: ₹'+i.toFixed(2)+'<br>Total Payable: ₹'+(P+i).toFixed(2);}
+function f4(){let P=+p4.value,r=+r4.value/1200,n=+y4.value*12;if(!P||!r||!n)return;let v=P*((Math.pow(1+r,n)-1)/r)*(1+r);out4.innerHTML='Invested: ₹'+(P*n).toFixed(0)+'<br>Maturity Value: ₹'+v.toFixed(0);}
+function f5(){let p=+p5.value,t=+t5.value;if(!t)return;out5.innerText='Percentage: '+((p/t)*100).toFixed(2)+'%';}
+function f6(){let t=w6.value.trim();out6.innerText='Words: '+(t?t.split(/\s+/).length:0)+' | Characters: '+t.length;}
+function f7(){let s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789@#$!',r='';for(let i=0;i<(+l7.value||12);i++)r+=s[Math.floor(Math.random()*s.length)];out7.innerText=r;}
+function f8(){if(!d8.value)return;let b=new Date(d8.value),t=new Date(),y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=30;}if(m<0){y--;m+=12;}out8.innerText='Age: '+y+' Years, '+m+' Months, '+d+' Days';}
+function f9(){let a=+a9.value,r=+r9.value;if(!a)return;let g=a*r/100;out9.innerHTML='GST: ₹'+g.toFixed(2)+'<br>Total: ₹'+(a+g).toFixed(2);}
+function f10(){let w=+w10.value,h=+h10.value/100;if(!w||!h)return;let b=w/(h*h);out10.innerText='BMI: '+b.toFixed(1)+' ('+(b<18.5?'Underweight':b<25?'Normal':'Overweight')+')';}
+</script>
+</body>
+</html>
